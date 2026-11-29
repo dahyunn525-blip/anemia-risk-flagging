@@ -1,0 +1,34 @@
+# Safety net: this repository holds analysis code only.
+# Participant-level data (KNHANES, NHANES), model files, and outputs must never be committed.
+*.csv
+*.csv.gz
+*.gz
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.parquet
+*.xpt
+*.XPT
+*.sas7bdat
+*.sav
+*.dta
+*.json
+*.xlsx
+*.docx
+*.pdf
+*.hwp
+*.png
+*.jpg
+*.jpeg
+*.log
+*.bak
+*_status.txt
+__pycache__/
+*.pyc
+.venv/
+data/
+data_*/
+runs/
+results/
+results_*/
