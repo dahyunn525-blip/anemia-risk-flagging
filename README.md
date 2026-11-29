@@ -71,3 +71,7 @@ The runs resume from saved checkpoints when interrupted.
 | `manuscript_outputs*.py`, `figures_v2.py`, `fig_style.py` | Tables and figures |
 
 The intercepts, coefficients, and spline knots of the final models are provided in Multimedia Appendix 4 of the article.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`).
