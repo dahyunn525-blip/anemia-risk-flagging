@@ -392,8 +392,6 @@ def figure6(plt, split="temporal", name="figv2_6_shap.png"):
     cb.outline.set_linewidth(0.4)
     cb.ax.tick_params(length=0, labelsize=8)
     cb.set_label("Predictor value", fontsize=8.5, labelpad=-6)
-    fig.text(0.944, bottom + (top - bottom) * 0.42, "Gray:\nmissing\nor not\napplicable", ha="center", va="top",
-             fontsize=7.4, color="#555555", linespacing=1.2)
     fig.savefig(OUT / name)
     plt.close(fig)
 
