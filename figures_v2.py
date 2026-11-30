@@ -379,12 +379,18 @@ def figure6(plt, split="temporal", name="figv2_6_shap.png"):
     bottom, top = 0.55 / height, 1 - 0.25 / height        # 아래 x축 제목, 위 패널 문자 자리
     unit = (top - bottom) / max(rows)                      # 두 패널의 행 간격을 같게
     lefts = (0.245, 0.66)                                  # 변수 이름 자리(왼쪽 약 1.6 in)를 패널마다 따로 둔다
+    axes = []
     for k, arm in enumerate(mo.TIERS):
         d = shaps[arm]
         h = unit * rows[k]
         ax = fig.add_axes([lefts[k], top - h, 0.235, h])
         _beeswarm(ax, d["phi_g"], d["raw_g"], d["units"], ev.SEED + k)
-        fig.text(lefts[k] - 0.235, top + 0.012, "AB"[k], fontsize=LAB, fontweight="bold", va="bottom", ha="left")
+        axes.append(ax)
+    # 패널 문자는 각 패널의 가장 긴 변수 이름 왼쪽 끝에 맞춘다
+    renderer = fig.canvas.get_renderer()
+    for k, ax in enumerate(axes):
+        x0 = min(t.get_window_extent(renderer).x0 for t in ax.get_yticklabels()) / fig.bbox.width
+        fig.text(x0, top + 0.012, "AB"[k], fontsize=LAB, fontweight="bold", va="bottom", ha="left")
     cax = fig.add_axes([0.935, bottom + (top - bottom) * 0.45, 0.018, (top - bottom) * 0.3])
     sm = plt.cm.ScalarMappable(cmap=fs.SHAP_CMAP)
     cb = fig.colorbar(sm, cax=cax, ticks=[0, 1])
